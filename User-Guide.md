@@ -11,6 +11,8 @@ Key features:
 ## Basics
 OpenTorsion is a Python library made for torsional vibration analysis. In the library, analysis is conducted on assemblies, which are simplified models of powertrains consisting only of disks, shafts, and gears. Normally, assemblies have to be defined in Python using OpenTorsion. This application makes it easier to build and modify these assemblies and conduct some basic analysis on them.
 
+The application works by creating a JSON file describing the system being designed. Each system consists of components connected to each other that are reusable objects, themselves consisting of multiple elements.
+
 # The JSON structure
 The application works by creating a JSON description of the powertrain that corresponds to an OpenTorsion assembly.
 The general structure of the file is as follows:
@@ -225,3 +227,5 @@ This is an example of a Windmill powertrain resembling the system presented in S
         ]
     }
 ```
+
+# Usage
