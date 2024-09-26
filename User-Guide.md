@@ -131,7 +131,7 @@ Below is an example value of excitation.
     }
 ```
 
-### Structure
+## Structure
 After the components have been defined, the system structure has to be defined. This is conducted by presenting the connections between components as a list of valuepairs.
 
 Currently, components can only have one input element (which is the only element that is not connected to any other component), but can have multiple output elements.
@@ -154,7 +154,7 @@ The valuepair contains two components and the elements of the components that ar
     ]
 ```
 
-### Example System JSON
+## Example System JSON
 This is an example of a Windmill powertrain resembling the system presented in Sopanen, J., Ruuskanen, V., Nerg, J. & Pyrhonen, J. (2011) Dynamic torque analysis of a wind turbine drive train including a direct-driven permanent-magnet generator. IEEE Trans. Ind. Electron. 58 (9), 3859–3867. [https://doi.org/10.1109/TIE.2010.2087301](https://doi.org/10.1109/TIE.2010.2087301)
 
 ```json
