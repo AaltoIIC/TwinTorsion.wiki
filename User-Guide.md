@@ -231,8 +231,13 @@ This is an example of a Windmill powertrain resembling the system presented in S
 # Usage
 
 ## The home page
+- On the home page, you'll find all your systems listed. Since you can't create accounts, all your previous work is stored locally in the browser unless you exported your finished systems or components.
+- You can duplicate, edit or remove systems by clicking on the three dots next to the name of the system.
+- You can create a new system by clicking on the "Create New System" tile or import JSON files containing systems by clicking on the "Import System" tile.
+![Screenshot](https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-1.jpg?raw=true "Screenshot")
 
 ## The system editor
+
 
 ## The component editor
 
