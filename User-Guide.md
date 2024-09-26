@@ -1,4 +1,4 @@
-# Getting started:
+# Getting started
 The application aims to make it easier to build assemblies for OpenTorsion that can be analyzed or exported and used separately with the OpenTorsion Python library.
 
 Key features:
@@ -11,7 +11,7 @@ Key features:
 ## Basics
 OpenTorsion is a Python library made for torsional vibration analysis. In the library, analysis is conducted on assemblies, which are simplified models of powertrains consisting only of disks, shafts, and gears. Normally, assemblies have to be defined in Python using OpenTorsion. This application makes it easier to build and modify these assemblies and conduct some basic analysis on them.
 
-# The JSON structure:
+# The JSON structure
 The application works by creating a JSON description of the powertrain that corresponds to an OpenTorsion assembly.
 The general structure of the file is as follows:
 
@@ -72,7 +72,7 @@ Thereafter, each component is defined as a list of elements. Below is an example
         }
     ]
 ```
-## Elements:
+## Elements
 In the JSON structure, elements are built up like the following:
 ```
 {
@@ -85,7 +85,7 @@ In the JSON structure, elements are built up like the following:
 
 Elements can currently be four different types: Disk, GearElement, ShaftDiscrete, and ShaftContinuous. The elements have different parameters depending on the type. Some parameters are shared across all element types, and some are specific to a given type.
 
-### Parameters:
+### Parameters
 - `name` (required): The name of the element used to refer to it in the structure field (or in the parent field of a GearElement). Name has to be unique within a component. Type: `string`.
 - `type` (required): The type of the element. Can be `Disk`, `GearElement`, `ShaftDiscrete`, or `ShaftContinuous` Type: `string`.
 - `excitation` (optional): Excitation can be defined using a list of valuepairs. The first element of the pair is the multiple of the harmonic frequency and the second element is the amplitude of the excitations as a percentage. An example of excitation is shown at section excitation.
@@ -111,7 +111,7 @@ Elements can currently be four different types: Disk, GearElement, ShaftDiscrete
 - `innerDiameter` (required): Inner diameter of the shaft [mm]. Type: `number`.
 - `outerDiameter` (required): Outer diameter of the shaft [mm]. Type: `number`.
 
-### Excitation:
+### Excitation
 
 Below is an example value of excitation.
 
