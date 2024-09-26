@@ -130,3 +130,98 @@ Below is an example value of excitation.
         ]
     }
 ```
+
+### Structure
+After the components have been defined, the system structure has to be defined. This is conducted by presenting the connections between components as a list of valuepairs.
+
+Currently, components can only have one input element (which is the only element that is not connected to any other component), but can have multiple output elements.
+Output elements are:
+- Elements that are followed by a GearElement with a valid parent
+- The last element in the component
+
+A structure is only valid if each element is connected to at most one other element, it has no loops, no multiple connected parts, and only output elements of components are connected to the input element of other components.
+
+The valuepair contains two components and the elements of the components that are mechanically connected. An example of system structure is shown below:
+```json
+    "structure": [
+        ["TurbineFront.Disk", "TurbineBack.DiskFront"],
+        ["TurbineBack.DiskBack", "Shaft.Shaft"],
+        ["Shaft.Shaft", "Gear.GearElement"],
+        ["Gear.GearElement", "Shaft2.Shaft"],
+        ["Shaft2.Shaft", "Rotor.Disk"],
+        ["Gear.GearElement", "Shaft3.Shaft"],
+        ["Shaft3.Shaft", "Rotor2.Disk"]
+    ]
+```
+
+### Example System JSON
+This is an example of a Windmill powertrain resembling the system presented in Sopanen, J., Ruuskanen, V., Nerg, J. & Pyrhonen, J. (2011) Dynamic torque analysis of a wind turbine drive train including a direct-driven permanent-magnet generator. IEEE Trans. Ind. Electron. 58 (9), 3859–3867. [https://doi.org/10.1109/TIE.2010.2087301](https://doi.org/10.1109/TIE.2010.2087301)
+
+```json
+    {
+        "name": "Windmill example",
+        "date": "2024-02-08T18:25:43.511Z",
+        "components": [
+            {
+                "name": "Turbine",
+                "elements": [
+                    {
+                        "name": "Disk",
+                        "type": "Disk",
+                        "damping": 0,
+                        "inertia": 8.35e+06
+                    }
+                ]
+            },
+            {
+                "name": "Shaft",
+                "elements": [
+                    {
+                        "name": "Shaft",
+                        "type": "ShaftDiscrete",
+                        "damping": 0,
+                        "stiffness": 2.10e+08
+                    }
+                ]
+            },
+            {
+                "name": "Rotor",
+                "elements": [
+                    {
+                        "name": "Disk",
+                        "type": "Disk",
+                        "damping": 1,
+                        "inertia": 4.03e+03
+                    },
+                    {
+                        "type": "ShaftDiscrete",
+                        "damping": 0,
+                        "stiffness": 4.49e+09
+                    },
+                    {
+                        "type": "Disk",
+                        "damping": 0,
+                        "inertia": 8.38e+04,
+                        "excitation": 
+                        {
+                            "type": "excitationValuesRpmPercentage",
+                            "values" : [
+                                [4, 0.002302],
+                                [6, 0.01661],
+                                [8, 0.003112],
+                                [10, 0.00281],
+                                [12, 0.01346],
+                                [14, 0.002072],
+                                [16, 0.001147]
+                            ]
+                        }
+                    }
+                ]
+            }
+        ],
+        "structure": [
+            ["Turbine.Disk", "Shaft.Shaft"],
+            ["Shaft.Shaft", "Rotor.Disk"]
+        ]
+    }
+```
