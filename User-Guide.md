@@ -229,3 +229,11 @@ This is an example of a Windmill powertrain resembling the system presented in S
 ```
 
 # Usage
+
+## The home page
+
+## The system editor
+
+## The component editor
+
+## The analysis screen
