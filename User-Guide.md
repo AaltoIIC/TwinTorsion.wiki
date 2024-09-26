@@ -243,7 +243,15 @@ When you create, import, or edit a system, you'll be taken to the system editor.
 ![Screenshot](https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/screenshot-1.jpg?raw=true "Screenshot")
 
 - On the left sidebar, you can find the components listed. There are some generic components already defined, but you can import or create your own components by clicking on the "New Component" button. To add a component to the system, you can either drag and drop it on the main editor area, or click on the "Add" button.
+<div align="center">
+ <img alt="Screenshot" width="300px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-2.jpg?raw=true" />
+</div>
+
 - On the top of the page, there is the top menu with options to go back, import a system (that will replace the system already present in the editor), or analyze the system. In the middle, the name of the system is displayed, which can be edited by clicking on it. On the right, there are options to export the system which will download the system in the JSON format to your machine, or to save the system, which will save it in the browser's memory and take you back to the main page.
+<div align="center">
+ <img alt="Screenshot" width="200px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-3.jpg?raw=true" />
+</div>
+
 - The drag and drop editor is at the center of the screen, where you can move components around and connect them. You can zoom and pan around in the editor and add new components from the sidebar. Each component can be edited by clicking on it (which will also scroll the code editor on the bottom to the part of the code that contains the given component).
   - You can remove the component either by hovering it and clicking the trash icon or by hitting delete/backspace when it is highlighted in the editor.
   - You can create connections between components by dragging the handle of a component and dropping it at the handle of another component. Hovering handles of components will show which element of the component the given handle corresponds to.
