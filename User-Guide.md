@@ -386,6 +386,11 @@ If there are multiple disks next to each other in a component, they are treated 
   - **Gears have to be followed by shafts (unless they are output elements).**
 
 ### Component editor warnings and errors
+  - `Component can't start with a shaft.`: The first element of the component is a shaft, which is not allowed (unless component only consists of a shaft).
+  - `Two shafts can't be connected.`: There are two shafts following each other (even ShaftDiscrete and ShaftContinuous can't be connected).
+  - `Disk element can't be connected to a gear element.`: There is a gear (without a valid parent) directly following a disk element, which is not allowed.
+  - `Gear element can only be connected to a shaft.`: There is a disk directly following a gear, which is not allowed.
+  - `Output elements can't be shafts.`: The last element of the component or an element that is followed by a gear with a valid parent is a shaft, which is not allowed. 
   - `Name field is missing.`: The component JSON has to contain a name field.
   - `Name field has to be a string.`: The component JSON contains name field but it's not of type `string`.
   - `Name field is invalid.`: The component name contains illegal characters such as whitespace or special symbols.
