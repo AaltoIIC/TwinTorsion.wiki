@@ -9,7 +9,7 @@ Key features:
 **The app can be accessed at: []**
 
 ## Basics
-OpenTorsion is a Python library made for torsional vibration analysis. In the library, analysis is conducted on assemblies, which are simplified models of powertrains consisting only of disks, shafts, and gears. Normally, assemblies have to be defined in Python using OpenTorsion. This application makes it easier to build and modify these assemblies and conduct some basic analysis on them.
+OpenTorsion is a Python library made for torsional vibration analysis. In the library, analysis is conducted on assemblies, that are simplified models of powertrains consisting only of disks, shafts, and gears. Normally, assemblies have to be defined in Python using OpenTorsion. This application makes it easier to build and modify these assemblies and conduct some basic analysis on them.
 
 The application works by creating a JSON file describing the system being designed. Each system consists of components connected to each other that are reusable objects, themselves consisting of multiple elements.
 
@@ -235,12 +235,16 @@ This is an example of a Windmill powertrain resembling the system presented in S
 - You can duplicate, edit, or remove systems by clicking on the three dots next to the name of the system.
 - You can create a new system by clicking on the "Create New System" tile or import JSON files containing systems by clicking on the "Import System" tile.
 
-![Screenshot](https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-1.jpg?raw=true "Screenshot")
+<div align="center">
+ <img alt="Screenshot" width="600px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-1.jpg?raw=true" />
+</div>
 
 ## The system editor
 When you create, import, or edit a system, you'll be taken to the system editor. The system editor makes it possible to add new components to the system, rearrange components, delete them, or rename the system.
 
-![Screenshot](https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/screenshot-1.jpg?raw=true "Screenshot")
+<div align="center">
+ <img alt="Screenshot" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/screenshot-1.jpg?raw=true" />
+</div>
 
 - On the left sidebar, you can find the components listed. There are some generic components already defined, but you can import or create your own components by clicking on the "New Component" button. To add a component to the system, you can either drag and drop it on the main editor area, or click on the "Add" button.
 <div align="center">
@@ -255,8 +259,31 @@ When you create, import, or edit a system, you'll be taken to the system editor.
 - The drag and drop editor is at the center of the screen, where you can move components around and connect them. You can zoom and pan around in the editor and add new components from the sidebar. Each component can be edited by clicking on it (which will also scroll the code editor on the bottom to the part of the code that contains the given component).
   - You can remove the component either by hovering it and clicking the trash icon or by hitting delete/backspace when it is highlighted in the editor.
   - You can create connections between components by dragging the handle of a component and dropping it at the handle of another component. Hovering handles of components will show which element of the component the given handle corresponds to.
-- You can also edit the JSON directly in the editor on the bottom which is always in sync with the drag and drop editor. 
+<div align="center">
+ <img alt="Screenshot" width="200px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-4.jpg?raw=true" />
+</div>
+
+- You can also edit the JSON directly in the editor on the bottom, which is always in sync with the drag and drop editor. 
+<div align="center">
+ <img alt="Screenshot" width="500px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-5.jpg?raw=true" />
+</div>
 
 ## The component editor
+When you create a new component or edit an existing one, you will be taken to the component editor. Its layout is similar to the system editor: there is a sidebar listing the possible elements to add to the component, a drag and drop editor, and a JSON editor.
+
+<div align="center">
+ <img alt="Screenshot" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/screenshot-2.jpg?raw=true" />
+</div>
+
+- On the sidebar, you will find a list of elements to use. Each component is made up of elements, of which there are currently four types: `Disk`,`GearElement`, `ShaftDiscrete`, and `ShaftContinuous`.
+  - You can add an element to the end of the component by clicking on the 'Add to component' button, or to a certain point of the component by dragging and dropping the element from the sidebar.
+- On the top of the page, similarly to the system editor, there is the top menu with options to go back to the system editor, import a component (that will replace the component already present in the editor), or analyze the component. In the middle, the name of the component is displayed, which can be edited by clicking on it. On the right, there is an option to export the component, which will download the component in the JSON format to your machine. (The downloaded JSON will only contain the given component, not a system, so it can only be imported as a component later.) You can also save the component by clicking on the button at the top right, which will save it to the system that is currently being edited.
+<div align="center">
+ <img alt="Screenshot" width="200px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-6.jpg?raw=true" />
+</div>
+
+
 
 ## The analysis screen
+
+## Warnings and errors
