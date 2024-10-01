@@ -277,13 +277,36 @@ When you create a new component or edit an existing one, you will be taken to th
 
 - On the sidebar, you will find a list of elements to use. Each component is made up of elements, of which there are currently four types: `Disk`,`GearElement`, `ShaftDiscrete`, and `ShaftContinuous`.
   - You can add an element to the end of the component by clicking on the 'Add to component' button, or to a certain point of the component by dragging and dropping the element from the sidebar.
-- On the top of the page, similarly to the system editor, there is the top menu with options to go back to the system editor, import a component (that will replace the component already present in the editor), or analyze the component. In the middle, the name of the component is displayed, which can be edited by clicking on it. On the right, there is an option to export the component, which will download the component in the JSON format to your machine. (The downloaded JSON will only contain the given component, not a system, so it can only be imported as a component later.) You can also save the component by clicking on the button at the top right, which will save it to the system that is currently being edited.
 <div align="center">
- <img alt="Screenshot" width="200px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-6.jpg?raw=true" />
+ <img alt="Screenshot" width="450px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-6.jpg?raw=true" />
 </div>
 
 
+- On the top of the page, similarly to the system editor, there is the top menu with options to go back to the system editor, import a component (that will replace the component already present in the editor), or analyze the component. In the middle, the name of the component is displayed, which can be edited by clicking on it. On the right, there is an option to export the component, which will download the component in the JSON format to your machine. (The downloaded JSON will only contain the given component, not a system, so it can only be imported as a component later.) You can also save the component by clicking on the button at the top right, which will save it to the system that is currently being edited.
+<div align="center">
+ <img alt="Screenshot" width="200px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-7.jpg?raw=true" />
+</div>
+
+- The drag and drop editor is at the center of the screen, where you can visually add, remove, edit, and rearrange elements. You see an illustration of the current state of the system, and by hovering over each component, you can see its property values.
+  - Rearranging elements: If you drag an element, small signs will appear in between the other components where you can move the element currently being dragged.
+<div align="center">
+ <img alt="Screenshot" width="250px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-8.jpg?raw=true" />
+</div>
+
+  - Editing elements: If you click on an element, the layover will let you edit its properties and define new ones.
+  - Removing elements: Once you clicked on the element, you can remove it by clicking on the garbage bin icon at the top right of the layover.
+<div align="center">
+ <img alt="Screenshot" width="250px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-9.jpg?raw=true" />
+</div>
+
+- Similarly to the system editor, you can also edit the JSON directly in the editor on the bottom, which is always in sync with the drag and drop editor. 
 
 ## The analysis screen
+On the analysis screen, you can get some basic graphs of the given assembly (which can either be a system or a component), such as eigenmodes and a campbell diagram.
+
+<div align="center">
+ <img alt="Screenshot" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/screenshot-3.jpg?raw=true" />
+</div>
+
 
 ## Warnings and errors
