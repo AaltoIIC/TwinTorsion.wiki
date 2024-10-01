@@ -327,6 +327,7 @@ On the analysis screen, you can get some basic graphs of the given assembly (whi
 For both systems and components, there are many constraints on the order of elements/components, the possible connections between components, and the possible name of the system. This is to ensure that a system made in the app will correspond to a valid OpenTorsion assembly. There are possibly still ways to make a system or component in the app that OpenTorsion will not accept, but warnings appear about the most common problems.
 <div align="center">
  <img alt="Screenshot" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-12.jpg?raw=true" />
+ <img alt="Screenshot" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-13.jpg?raw=true" />
 </div>
 
 ## System editor constraints
@@ -356,6 +357,12 @@ Since the system can be treated as one big component, the same constraints apply
   - `Structure field in JSON has to be an array of name pairs.`: Some entries in the structure field of the JSON are malformed (i.e. not arrays of two strings).
   - `Structure defined in JSON is invalid.`: The constraints regarding how components can be connected in the system are violated. See section "System editor constraints" to see the constraints.
   - `System JSON is not valid.`: The system JSON is malformed (i.e. it can't be parsed into a JSON file).
+  - `System name has to be unique`: There already is a system with the given name which is not allowed.
+  - `Name field is missing from JSON.`: The system JSON has to contain a name field.
+  - `Name field in JSON has to be a string.`: The system JSON contains name field but it's not of type `string`.
+  - `Name field in JSON is invalid.`: The system name contains illegal characters such as whitespace or special symbols.
+  - `Components are connected in a loop`: There has to be a component in the system that has no other component connected to its input.
+  
 
 ## Component editor constraints
 
