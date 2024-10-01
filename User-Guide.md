@@ -333,6 +333,9 @@ For both systems and components, there are many constraints on the order of elem
 ## System editor constraints
 
 In a system, each component has one input element and at least one output element. The input element is always the first element of the component, and output elements are elements that are followed by a gear with a valid parent or the last element of the component. All connections have to be between an output of one component and the input of another. Each input and output element can only have a maximum of one connection.
+<div align="center">
+ <img alt="Screenshot" width="450px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-14.jpg?raw=true" />
+</div>
 
 For the system to be valid, components can't be connected in a loop, i.e., there has to be a component that has no connection coming in to its input.
 There has to be at least one component in the system to be valid. If there are multiple components connected together, they have to form one connected part.
@@ -345,7 +348,8 @@ Since the system can be treated as one big component, the same constraints apply
 
 ### System editor warnings and errors
   - `System can't consist of multiple connected pieces.`: If there are connections between some components in the system, they have to form one connected part. The multiple connected parts need to be connected or some parts need to be removed.
-  - `System can't end with a shaft.`: The last element of the last component of the system is a shaft which is not allowed.
+  - `System can't start with a shaft.`: The first element of the first component of the system is a shaft, which is not allowed.
+  - `System can't end with a shaft.`: The last element of the last component of the system is a shaft, which is not allowed.
   - `System can't contain two shaft elements connected.`: There is a connection in the system where the output element is a shaft and so is the input element.
   - `System can't contain a disk connected to a gear element.`: There is a connection in the system where the output element is a disk and the input element is a gear.
   - `System can't contain a gear element connected to a non-shaft element.`: Gears can only be connected to shafts, but there is a connection in the system where the output element is a gear and the input element is a disk or another gear.
@@ -362,7 +366,7 @@ Since the system can be treated as one big component, the same constraints apply
   - `Name field in JSON has to be a string.`: The system JSON contains name field but it's not of type `string`.
   - `Name field in JSON is invalid.`: The system name contains illegal characters such as whitespace or special symbols.
   - `Components are connected in a loop`: There has to be a component in the system that has no other component connected to its input.
-  
+  - `Component names in JSON are not unique.`: There already is a system with the given name which is not allowed.
 
 ## Component editor constraints
 
