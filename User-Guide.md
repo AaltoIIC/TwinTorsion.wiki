@@ -275,6 +275,7 @@ When you create a new component or edit an existing one, you will be taken to th
  <img alt="Screenshot" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/screenshot-2.jpg?raw=true" />
 </div>
 
+
 - On the sidebar, you will find a list of elements to use. Each component is made up of elements, of which there are currently four types: `Disk`,`GearElement`, `ShaftDiscrete`, and `ShaftContinuous`.
   - You can add an element to the end of the component by clicking on the 'Add to component' button, or to a certain point of the component by dragging and dropping the element from the sidebar.
 <div align="center">
@@ -309,4 +310,16 @@ On the analysis screen, you can get some basic graphs of the given assembly (whi
 </div>
 
 
-## Warnings and errors
+- On the sidebar, you can see the illustration of the component or system being analyzed and some basic information about it. Below that, there is a menu of the different plots the analysis provides. Clicking on any of them will take you to the given plot.
+- On the top, you can see the name of the analysis and go back to edit the system or component that is being analyzed. On the top right, there is an option to download the analysis results as a pdf.
+<div align="center">
+ <img alt="Screenshot" width="200px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-10.jpg?raw=true" />
+</div>
+
+- On the main page, you can see the analysis plots. The plots are interactive, meaning that it's possible to zoom into them and move around in the graph with the icons that appear on the bottom left on hover.
+<div align="center">
+ <img alt="Screenshot" width="400px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-11.jpg?raw=true" />
+</div>
+
+
+# Warnings and errors
