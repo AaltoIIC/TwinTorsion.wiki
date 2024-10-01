@@ -323,3 +323,13 @@ On the analysis screen, you can get some basic graphs of the given assembly (whi
 
 
 # Warnings and errors
+
+For both systems and components, there are many constraints on the order of elements/components, the possible connections between components, and the possible name of the system. This is to ensure that a system made in the app will correspond to a valid OpenTorsion assembly. There are possibly still ways to make a system or component in the app that OpenTorsion will not accept, but warnings appear about the most common problems.
+
+## System editor constraints
+
+### System editor warnings and errors
+
+## Component editor constraints
+
+### Component editor warnings and errors
