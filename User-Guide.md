@@ -358,16 +358,40 @@ Since the system can be treated as one big component, the same constraints apply
   - `Components field is missing from JSON.`: The system JSON has to contain a components field which is an array of components.
   - `Some component(s) in JSON are invalid.`: The components field in the JSON doesn't only contain components (possibly some of the components are malformed).
   - `Structure field is missing from JSON.`: The system JSON has to contain a structure field, which is an array of connections between components.
-  - `Structure field in JSON has to be an array of name pairs.`: Some entries in the structure field of the JSON are malformed (i.e. not arrays of two strings).
+  - `Structure field in JSON has to be an array of name pairs.`: Some entries in the structure field of the JSON are malformed (i.e., not arrays of two strings).
   - `Structure defined in JSON is invalid.`: The constraints regarding how components can be connected in the system are violated. See section "System editor constraints" to see the constraints.
-  - `System JSON is not valid.`: The system JSON is malformed (i.e. it can't be parsed into a JSON file).
-  - `System name has to be unique`: There already is a system with the given name which is not allowed.
+  - `System JSON is not valid.`: The system JSON is malformed (i.e., it can't be parsed into a JSON file).
+  - `System name has to be unique`: There already is a system with the given name, which is not allowed.
   - `Name field is missing from JSON.`: The system JSON has to contain a name field.
   - `Name field in JSON has to be a string.`: The system JSON contains name field but it's not of type `string`.
   - `Name field in JSON is invalid.`: The system name contains illegal characters such as whitespace or special symbols.
   - `Components are connected in a loop`: There has to be a component in the system that has no other component connected to its input.
-  - `Component names in JSON are not unique.`: There already is a system with the given name which is not allowed.
+  - `Component names in JSON are not unique.`: There already is a system with the given name, which is not allowed.
 
 ## Component editor constraints
 
+In components not containing gears, components form a sequence of shafts and disks that appear in the order they are in the "elements" list of the component JSON. In geared assemblies, gears can start a new branch of the assembly, and all the elements that come after the gear in the "elements" list will be connected to that gear, until another gear starts a new branch.
+
+<div align="center">
+ <img alt="Screenshot" width="600px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-15.jpg?raw=true" />
+ In the given component, elements appear in the following order: Disk 1, Shaft 1, Gear 1, Shaft 2, Disk 2, Gear 2 (with Gear 1 as parent), Shaft 3, Disk 3
+</div
+
+Below the elements, their node number is visible. OpenTorsion works with nodes, and it can't work with nodes that have no weight. For this reason, there are some constraints regarding the possible order of elements:
+  - **A component can't start or end with a shaft.**
+  - **Two shafts can't be connected directly.**
+
+If there are multiple disks next to each other in a component, they are treated as one big disk with the weight of the two disks. Because of this, multiple disks come directly next to each other, but gears can't be combined together.
+  - **Gears can only come after shafts (unless they are the first element).**
+  - **Gears have to be followed by shafts (unless they are output elements).**
+
 ### Component editor warnings and errors
+  - `Name field is missing.`: The component JSON has to contain a name field.
+  - `Name field has to be a string.`: The component JSON contains name field but it's not of type `string`.
+  - `Name field is invalid.`: The component name contains illegal characters such as whitespace or special symbols.
+  - `Component name has to be unique.`: There already is a component in the current system with the given name, which is not allowed.
+  - `Elements field is missing from JSON.`: The component JSON has to contain an elements field, which is an array of elements.
+  - `Elements field in JSON has to be an array.`: The elements field in the component JSON is not an array.
+  - `Some elements are invalid. Please check the element properties.`: The elements field in the JSON doesn't only contain elements (possibly some of the elements are malformed).
+  - `Component must have at least one element.`: The component doesn't contain any elements.
+  - `Component JSON is not valid.`: The component JSON is malformed (i.e., it can't be parsed into a JSON file).
