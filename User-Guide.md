@@ -373,9 +373,10 @@ Since the system can be treated as one big component, the same constraints apply
 In components not containing gears, components form a sequence of shafts and disks that appear in the order they are in the "elements" list of the component JSON. In geared assemblies, gears can start a new branch of the assembly, and all the elements that come after the gear in the "elements" list will be connected to that gear, until another gear starts a new branch.
 
 <div align="center">
- <img alt="Screenshot" width="600px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-15.jpg?raw=true" />
- In the given component, elements appear in the following order: Disk 1, Shaft 1, Gear 1, Shaft 2, Disk 2, Gear 2 (with Gear 1 as parent), Shaft 3, Disk 3
-</div
+ <img alt="Screenshot" width="400px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-15.jpg?raw=true" />
+ <p align="center">In the given component, elements appear in the following order:<br/>
+Disk 1, Shaft 1, Gear 1, Shaft 2, Disk 2, Gear 2 (with Gear 1 as parent), Shaft 3, Disk 3</p>
+</div>
 
 Below the elements, their node number is visible. OpenTorsion works with nodes, and it can't work with nodes that have no weight. For this reason, there are some constraints regarding the possible order of elements:
   - **A component can't start or end with a shaft.**
