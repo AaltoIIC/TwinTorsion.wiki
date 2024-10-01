@@ -325,10 +325,37 @@ On the analysis screen, you can get some basic graphs of the given assembly (whi
 # Warnings and errors
 
 For both systems and components, there are many constraints on the order of elements/components, the possible connections between components, and the possible name of the system. This is to ensure that a system made in the app will correspond to a valid OpenTorsion assembly. There are possibly still ways to make a system or component in the app that OpenTorsion will not accept, but warnings appear about the most common problems.
+<div align="center">
+ <img alt="Screenshot" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-12.jpg?raw=true" />
+</div>
 
 ## System editor constraints
 
+In a system, each component has one input element and at least one output element. The input element is always the first element of the component, and output elements are elements that are followed by a gear with a valid parent or the last element of the component. All connections have to be between an output of one component and the input of another. Each input and output element can only have a maximum of one connection.
+
+For the system to be valid, components can't be connected in a loop, i.e., there has to be a component that has no connection coming in to its input.
+There has to be at least one component in the system to be valid. If there are multiple components connected together, they have to form one connected part.
+
+Since the system can be treated as one big component, the same constraints apply to the order of elements in systems as to components (see section "Component editor constraints"). This means the following:
+  - The system can't start with a component that starts with a shaft type element and can't end with a component that ends with a shaft type element.
+  - If an output element of a component is a shaft, it can't be connected to an input that is a shaft
+  - If an output element is a geat, it can only be connected to an input that is a shaft
+  - If an output element is a disk, it can't be connected to a gear
+
 ### System editor warnings and errors
+  - `System can't consist of multiple connected pieces.`: If there are connections between some components in the system, they have to form one connected part. The multiple connected parts need to be connected or some parts need to be removed.
+  - `System can't end with a shaft.`: The last element of the last component of the system is a shaft which is not allowed.
+  - `System can't contain two shaft elements connected.`: There is a connection in the system where the output element is a shaft and so is the input element.
+  - `System can't contain a disk connected to a gear element.`: There is a connection in the system where the output element is a disk and the input element is a gear.
+  - `System can't contain a gear element connected to a non-shaft element.`: Gears can only be connected to shafts, but there is a connection in the system where the output element is a gear and the input element is a disk or another gear.
+  - `Date field is missing from JSON.`: The system JSON has to contain a date field, which is the creation time of the system in ISO 8601 format.
+  - `Date field in JSON has to be a string in ISO 8601 format.`: There is a date field in the system but it's malformed.
+  - `Components field is missing from JSON.`: The system JSON has to contain a components field which is an array of components.
+  - `Some component(s) in JSON are invalid.`: The components field in the JSON doesn't only contain components (possibly some of the components are malformed).
+  - `Structure field is missing from JSON.`: The system JSON has to contain a structure field, which is an array of connections between components.
+  - `Structure field in JSON has to be an array of name pairs.`: Some entries in the structure field of the JSON are malformed (i.e. not arrays of two strings).
+  - `Structure defined in JSON is invalid.`: The constraints regarding how components can be connected in the system are violated. See section "System editor constraints" to see the constraints.
+  - `System JSON is not valid.`: The system JSON is malformed (i.e. it can't be parsed into a JSON file).
 
 ## Component editor constraints
 
