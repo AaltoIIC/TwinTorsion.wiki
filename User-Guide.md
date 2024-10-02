@@ -59,6 +59,7 @@ First, the name of the modelled system and the creation time of the file in ISO 
 
 Thereafter, each component is defined as a list of elements. Below is an example of a single component description. The component name is compulsory and it shoud be unique to allow referencing to the specific component:
 ```json
+  {
     "name": "Rotor",
     "elements": [
         {
@@ -73,6 +74,7 @@ Thereafter, each component is defined as a list of elements. Below is an example
             "stiffness": 4.49e+09
         }
     ]
+  }
 ```
 ## Elements
 In the JSON structure, elements are built up like the following:
@@ -90,7 +92,7 @@ Elements can currently be four different types: Disk, GearElement, ShaftDiscrete
 ### Parameters
 - `name` (required): The name of the element used to refer to it in the structure field (or in the parent field of a GearElement). Name has to be unique within a component. Type: `string`.
 - `type` (required): The type of the element. Can be `Disk`, `GearElement`, `ShaftDiscrete`, or `ShaftContinuous` Type: `string`.
-- `excitation` (optional): Excitation can be defined using a list of valuepairs. The first element of the pair is the multiple of the harmonic frequency and the second element is the amplitude of the excitations as a percentage. An example of excitation is shown at section excitation.
+- `excitation` (optional): Excitation can be defined using a list of value pairs. The first element of the pair is the multiple of the harmonic frequency and the second element is the amplitude of the excitations as a percentage. An example of excitation is shown at section "Excitation".
 
 
 **Specific parameters to Disk:**
@@ -100,8 +102,8 @@ Elements can currently be four different types: Disk, GearElement, ShaftDiscrete
 **Specific parameters to GearElement:**
 - `inertia` (required): Moment of inertia of the disk [kgm^2]. Type: `number`.
 - `diameter` (required): Diameter of the gear [mm]. Type: `number`.
-- `teeth` (optional): The number of cogs the gear has. If given, it overrides diameter value. In a gearbox (gear and its parent gear) use of diameter or teeth should be consistent.Type: `number`.
-- `parent` (optional): The name of the parent gear if it has one. One or multiple gears connected to one parent form a gearbox.
+- `teeth` (optional): The number of cogs the gear has. If given, it overrides diameter value. In a gearbox (gear and its parent gear), use of diameter or teeth should be consistent. Type: `number`.
+- `parent` (optional): The name of the parent gear if it has one. One or multiple gears connected to one parent form a gearbox. Type: `string`.
 
 **Specific parameters to ShaftDiscrete:**
 - `damping` (required): Viscous damping coefficient of the disk [Nms/rad]. Type: `number`.
@@ -134,7 +136,7 @@ Below is an example value of excitation.
 ```
 
 ## Structure
-After the components have been defined, the system structure has to be defined. This is conducted by presenting the connections between components as a list of valuepairs.
+After the components have been defined, the system structure has to be defined. This is done by presenting the connections between components as a list of value pairs.
 
 Currently, components can only have one input element (which is the only element that is not connected to any other component), but can have multiple output elements.
 Output elements are:
@@ -143,7 +145,9 @@ Output elements are:
 
 A structure is only valid if each element is connected to at most one other element, it has no loops, no multiple connected parts, and only output elements of components are connected to the input element of other components.
 
-The valuepair contains two components and the elements of the components that are mechanically connected. An example of system structure is shown below:
+(More on how connections work at section "System editor constraints".)
+
+The value pair contains two components and the elements of the components that are mechanically connected. An example of system structure is shown below:
 ```json
     "structure": [
         ["TurbineFront.Disk", "TurbineBack.DiskFront"],
@@ -246,7 +250,7 @@ When you create, import, or edit a system, you'll be taken to the system editor.
  <img alt="Screenshot" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/screenshot-1.jpg?raw=true" />
 </div>
 
-- On the left sidebar, you can find the components listed. There are some generic components already defined, but you can import or create your own components by clicking on the "New Component" button. To add a component to the system, you can either drag and drop it on the main editor area, or click on the "Add" button.
+- On the left sidebar, you can find the components listed. There are some generic components already defined, but you can import or create your own components by clicking on the "New Component" button. You can modify, delete, or duplicate existing components by clicking on the three dots next to their names. Each system has its own components, so you can only see custom components that you created in that given system. To add a component to the system, you can either drag and drop it on the main editor area or click on the "Add" button.
 <div align="center">
  <img alt="Screenshot" width="300px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-2.jpg?raw=true" />
 </div>
@@ -332,7 +336,7 @@ For both systems and components, there are many constraints on the order of elem
 
 ## System editor constraints
 
-In a system, each component has one input element and at least one output element. The input element is always the first element of the component, and output elements are elements that are followed by a gear with a valid parent or the last element of the component. All connections have to be between an output of one component and the input of another. Each input and output element can only have a maximum of one connection.
+In a system, each component has one input element and at least one output element. The input element is always the first element of the component, and output elements are elements that are followed by a gear with a valid parent and the last element of the component. All connections have to be between an output of one component and the input of another. Each input and output element can only have a maximum of one connection.
 <div align="center">
  <img alt="Screenshot" width="450px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-14.jpg?raw=true" />
 </div>
@@ -341,36 +345,36 @@ For the system to be valid, components can't be connected in a loop, i.e., there
 There has to be at least one component in the system to be valid. If there are multiple components connected together, they have to form one connected part.
 
 Since the system can be treated as one big component, the same constraints apply to the order of elements in systems as to components (see section "Component editor constraints"). This means the following:
-  - The system can't start with a component that starts with a shaft type element and can't end with a component that ends with a shaft type element.
-  - If an output element of a component is a shaft, it can't be connected to an input that is a shaft
-  - If an output element is a geat, it can only be connected to an input that is a shaft
-  - If an output element is a disk, it can't be connected to a gear
+  - The system can't start with a component that starts with a shaft-type element and can't end with a component that ends with a shaft-type element.
+  - If an output element of a component is a shaft, it can't be connected to an input that is a shaft.
+  - If an output element is a gear, it can only be connected to an input that is a shaft.
+  - If an output element is a disk, it can't be connected to a gear.
 
 ### System editor warnings and errors
   - `System can't consist of multiple connected pieces.`: If there are connections between some components in the system, they have to form one connected part. The multiple connected parts need to be connected or some parts need to be removed.
   - `System can't start with a shaft.`: The first element of the first component of the system is a shaft, which is not allowed.
-  - `System can't end with a shaft.`: The last element of the last component of the system is a shaft, which is not allowed.
+  - `System can't end with a shaft.`: The last element of one of the last components of the system is a shaft, which is not allowed.
   - `System can't contain two shaft elements connected.`: There is a connection in the system where the output element is a shaft and so is the input element.
   - `System can't contain a disk connected to a gear element.`: There is a connection in the system where the output element is a disk and the input element is a gear.
   - `System can't contain a gear element connected to a non-shaft element.`: Gears can only be connected to shafts, but there is a connection in the system where the output element is a gear and the input element is a disk or another gear.
   - `Date field is missing from JSON.`: The system JSON has to contain a date field, which is the creation time of the system in ISO 8601 format.
-  - `Date field in JSON has to be a string in ISO 8601 format.`: There is a date field in the system but it's malformed.
-  - `Components field is missing from JSON.`: The system JSON has to contain a components field which is an array of components.
+  - `Date field in JSON has to be a string in ISO 8601 format.`: There is a date field in the system, but it's malformed.
+  - `Components field is missing from JSON.`: The system JSON has to contain a components field, which is an array of components.
   - `Some component(s) in JSON are invalid.`: The components field in the JSON doesn't only contain components (possibly some of the components are malformed).
   - `Structure field is missing from JSON.`: The system JSON has to contain a structure field, which is an array of connections between components.
   - `Structure field in JSON has to be an array of name pairs.`: Some entries in the structure field of the JSON are malformed (i.e., not arrays of two strings).
-  - `Structure defined in JSON is invalid.`: The constraints regarding how components can be connected in the system are violated. See section "System editor constraints" to see the constraints.
+  - `Structure defined in JSON is invalid.`: The constraints regarding how components can be connected in the system are violated. See section "System editor constraints" to see them.
   - `System JSON is not valid.`: The system JSON is malformed (i.e., it can't be parsed into a JSON file).
   - `System name has to be unique`: There already is a system with the given name, which is not allowed.
   - `Name field is missing from JSON.`: The system JSON has to contain a name field.
-  - `Name field in JSON has to be a string.`: The system JSON contains name field but it's not of type `string`.
-  - `Name field in JSON is invalid.`: The system name contains illegal characters such as whitespace or special symbols.
-  - `Components are connected in a loop`: There has to be a component in the system that has no other component connected to its input.
+  - `Name field in JSON has to be a string.`: The system JSON contains name field, but it's not of type `string`.
+  - `Name field in JSON is invalid.`: The system name contains illegal characters such as newline or special symbols.
+  - `Components are connected in a loop`: There has to be a component in the system that has no component connected to its input (the first component of the system).
   - `Component names in JSON are not unique.`: There already is a system with the given name, which is not allowed.
 
 ## Component editor constraints
 
-In components not containing gears, components form a sequence of shafts and disks that appear in the order they are in the "elements" list of the component JSON. In geared assemblies, gears can start a new branch of the assembly, and all the elements that come after the gear in the "elements" list will be connected to that gear, until another gear starts a new branch.
+In components not containing gears, components form a sequence of shafts and disks that appear in the order they are in the "elements" list of the component JSON. In geared assemblies, gears can start a new branch of the assembly, and all the elements that come after the gear in the "elements" list will be connected to that gear until another gear starts a new branch.
 
 <div align="center">
  <img alt="Screenshot" width="400px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/user-guide-15.jpg?raw=true" />
@@ -382,19 +386,19 @@ Below the elements, their node number is visible. OpenTorsion works with nodes, 
   - **A component can't start or end with a shaft.**
   - **Two shafts can't be connected directly.**
 
-If there are multiple disks next to each other in a component, they are treated as one big disk with the weight of the two disks. Because of this, multiple disks come directly next to each other, but gears can't be combined together.
+If there are multiple disks next to each other in a component, they are treated as one big disk with the weight of the two disks. Because of this, multiple disks can come directly next to each other, but gears can't.
   - **Gears can only come after shafts (unless they are the first element).**
   - **Gears have to be followed by shafts (unless they are output elements).**
 
 ### Component editor warnings and errors
-  - `Component can't start with a shaft.`: The first element of the component is a shaft, which is not allowed (unless component only consists of a shaft).
+  - `Component can't start with a shaft.`: The first element of the component is a shaft, which is not allowed (unless the component only consists of a shaft).
   - `Two shafts can't be connected.`: There are two shafts following each other (even ShaftDiscrete and ShaftContinuous can't be connected).
-  - `Disk element can't be connected to a gear element.`: There is a gear (without a valid parent) directly following a disk element, which is not allowed.
-  - `Gear element can only be connected to a shaft.`: There is a disk directly following a gear, which is not allowed.
+  - `Disk element can't be connected to a gear element.`: There is a disk directly following a gear, which is not allowed.
+  - `Gear element can only be connected to a shaft.`: There is a gear (without a valid parent) directly following a disk or another gear, which is not allowed.
   - `Output elements can't be shafts.`: The last element of the component or an element that is followed by a gear with a valid parent is a shaft, which is not allowed. 
   - `Name field is missing.`: The component JSON has to contain a name field.
   - `Name field has to be a string.`: The component JSON contains name field but it's not of type `string`.
-  - `Name field is invalid.`: The component name contains illegal characters such as whitespace or special symbols.
+  - `Name field is invalid.`: The component name contains illegal characters such as newline or special symbols.
   - `Component name has to be unique.`: There already is a component in the current system with the given name, which is not allowed.
   - `Elements field is missing from JSON.`: The component JSON has to contain an elements field, which is an array of elements.
   - `Elements field in JSON has to be an array.`: The elements field in the component JSON is not an array.
