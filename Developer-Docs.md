@@ -24,7 +24,56 @@ To run the application locally, you need to have **Node.js**, and **Python** ins
 
 # Frontend
 ## Structure
-## API Docs
+The frontend is structured like a SvelteKit project, with the following folders:
+```
+app/
+├── src/
+|     ├── lib/      <-- Contains all the components used in the app and TS files with utility functions
+|     └── routes/   <-- Contains the pages for all the routes (which import components from lib)
+└── static/         <-- Contains global.css styles and images
+```
+Svelte is a component-based UI framework, just like React, meaning that the entire interface is made up of components. In the interface, there are currently four routes: The main page, `/system-editor`, `/component-editor`, and `/analysis`. When these routes are loaded, the `+page.svelte` is loaded from the folder inside `/routes` corresponding to the given route. The `+page.svelte` file then imports components from `lib`.
+
+[Here is](https://kit.svelte.dev/docs/routing) SvelteKit's documentation on routing.
+
+In the application, these `+page.svelte` files handle the behaviour of the entire page, such as loading the system that's specified in the URL or saving the system when the save button is pressed.
+
+Inside `lib`, there are multiple folders and files. The directory structure looks like the following:
+```
+lib/
+├── analysis/                       <-- Contains components needed at the /analysis page
+├── dashboard/                      <-- Contains components needed at the main page
+├── editor/                         <-- Contains components needed at both /component-editor and /system-editor
+|       ├── component-editor/       <-- Contains components needed at /component-editor
+|       └── system-editor/          <-- Contains components needed at /system-editor
+├── sidebar/                        <-- Contains components needed at the sidebar at any page
+├── stores/                         <-- Contains the TS files containing persistent stores needed to remember the application's state
+└── types/                          <-- Contains TS type definitions and typeguards
+```
+
+These folders mostly contain Svelte components, but there are also some typescript files containing functions that are needed inside components:
+- `lib/editor/component-editor/componentHelpers.ts`: Contains functions that help the component editor update the JSON based on changes to the drag and drop editor and vice versa.
+- `lib/editor/system-editor/systemHelpers.ts`: Same, but for the system editor
+- `lib/utils.ts`: Contains functions that can be useful anywhere in the application, such as trimming strings to a certain length, formatting dates, etc...
+
+### Saving state
+
+Inside `/lib/stores/stores.ts`, there are persistent stores defined to hold the application's state. These contain everything, from the list of custom components to the current JSON of the system being edited. Persistent stores are [Svelte writable stores](https://svelte.dev/docs/svelte-store#writable) that also save their value to the browser's localStorage, so that their value persists even if the website is closed.
+
+The application has the following stores:
+- `customComponents`: A map of all the components created by the user. Each component has a unique id in the following format: "xxxxxx-xxxxxx" where the part before '-' is the system's id in which the component was created. These ids serve as the keys for components in the `customComponents` map.
+- `systems`: A map of all the systems created by the user. Similarly to `customComponents`, systems are accessed by their ids, that are in the format "xxxxxx".
+- `currentComponentJSON`: Contains the id of the component that is currently being edited, and the current state of the component JSON. All the changes made in the drag and drop editor are immediately reflected in the `currentComponentJSON` which is displayed in the JSON editor of the application.
+- `currentSystemJSON`: Similar to `currentComponentJSON` for the system editor. When the system editor is open, `currentComponentJSON` contains the last edited component, and when the component editor is open `currentSystemJSON` contains the last edited system.
+
+The following stores also have functions to get, update, and add values. It's best to use those functions in components instead of directly updating the persistent stores.
+
+
+### How the component editor works
+
+### How the system editor works
+
+## API Reference
 
 # Backend
 ## API Docs
