@@ -113,15 +113,23 @@ In a future version of the application, the component editor might be separated 
 # Backend
 
 The backend is in the `/server` directory. It has a small Flask server in `app.py` with only one endpoint. 
+The backend runs on the same server as the frontend.
+
+The API URL is:
+- During local development:
+  - `http://localhost:5000/api`
+  - In Svelte frontend this can be used as well: `http://localhost/api`
+- In production:
+  - `[production url]/api`
 
 ## API Docs
 
-### [POST] '/api/analysis'
+### [POST] `/analysis`
 This endpoint parses the provided system JSON into an OpenTorsion assembly and returns analysis plots as HTML string. Currently, cambell diagram and eigenmode plots are calculated.
 
-Method: POST
-Content-Type: application/json
-Body: JSON of the system to be analyzed
+- Method: POST
+- Content-Type: application/json
+- Body: JSON of the system to be analyzed
 
 Example Request Body:
 ```json
@@ -177,9 +185,8 @@ Example Request Body:
 ```
 
 **Response**
-
-Content-Type: application/json
-Status Code: 200 OK on success, 400 Bad Request on failure.
+- Content-Type: application/json
+- Status Code: 200 OK on success, 400 Bad Request on failure.
 
 Example Successful Response:
 ```json
