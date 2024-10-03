@@ -91,9 +91,27 @@ The component editor works similarly to the system editor, with roughly the foll
  <img alt="Screenshot" width="550px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/flow-chart-2.png?raw=true" />
 </div>
 
-## API Reference
+When a component is edited in the JSON editor, it is first checked by `handleJSONEditing` to check if the JSON is of the right form. If it is, `currentComponentJSON` is updated. Any update to `currentComponentJSON` triggers `updateComponentEditor` which updates the drag and drop editor to reflect the current state of the component.
+
+**The drag and drop editor**
+
+In both `/system-editor` and `/component-editor`, the drag and drop editor uses [Svelte Flow](https://svelteflow.dev/learn). Each element/component has their own Svelte Flow node, with their own unique node types.
+
+In `/component-editor`, elements also have a layover that is displayed when hovering them and it lets their properties be edited visually. This layover is defined in component `<ElementLayover />` which is a child of the unique node components representing each element type.
+
+**Analysis page**
+
+Clicking on analysis in either the component or the system editor will take the user to `/analysis/[systemId/componentId]`. If the provided id is a system id (in the format `xxxxxx`), the corresponding system will be loaded as `currentSystemId` (unless it's already loaded). If the provided id is a component id (in the format `xxxxxx-xxxxxx`), a new, temporary system will be created with the given component as its only component, and it will be set as `currentSystemId`. Then `currentSystemId` will be sent to the backend for analysis, which will return the graphs to be displayed.
+
+### Separating the component editor as a standalone app
+
+In a future version of the application, the component editor might be separated into a standalone app. Here are some instructions to do that:
+- The front page needs to list all components from `customComponents`. To do that, `/routes/+page.ts` and the tiles in `/src/lib/dashboard` need to be edited. The `<System3dModel />` illustrations need to be changed to `<Component3dModel />` illustrations.
+- The `/system-editor` route needs to be removed, with all its corresponding components.
+- `systems` and `currentSystemJSON` need to be removed from `stores.ts`. These stores occur frequently in pages and components related to the component editor and the analysis page as well, so any occurrence of them needs to be removed and the code that uses them needs to be refactored.
 
 # Backend
+
 ## API Docs
 
 # Deployment
