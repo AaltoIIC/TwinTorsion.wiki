@@ -69,9 +69,27 @@ The application has the following stores:
 The following stores also have functions to get, update, and add values. It's best to use those functions in components instead of directly updating the persistent stores.
 
 
-### How the component editor works
+### How the application works
+When the application is loaded, the systems are loaded from `systems` persistent store. Clicking on any of them will take the user to `/system-editor/[systemId]`.
 
-### How the system editor works
+**System editor**
+
+In `/system-editor`, if a systemId is present in the URL, the system correponding to the id will be loaded, and if not, then a new system will be created. The system can be edited both on the drag and drop editor and in the JSON editor, both of which directly modify `currentSystemJSON`.
+The drag and drop editor reacts to any change in `currentSystemJSON`, and updates itself to match the current state of the JSON. While `currentSystemJSON` can't be updated with malformed JSON (the handleJSONEditing function makes sure of that), it can be updated with JSON that breaks the constraints of the editor (e.g. elements connected in a loop). For this reason, after every update, `checkIfOTCompatible` is run to show warnings if the JSON describes an assembly OpenTorsion wouldn't accept.
+
+The structure of the system editor looks roughly like this:
+<div align="center">
+ <img alt="Screenshot" width="550px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/flow-chart-1.png?raw=true" />
+</div>
+
+Eg., by clicking on the trash icon to remove a component from the system, the drag and drop editor will modify `currentSystemJSON` to remove the deleted component from it. This will update the JSON editor, run `checkIfOTCompatible()`, and also run `updateSystemEditor()` to remove the node corresponding to the deleted component from the drag and drop editor.
+
+**Component editor**
+
+The component editor works similarly to the system editor, with roughly the following structure:
+<div align="center">
+ <img alt="Screenshot" width="550px" height="auto" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/flow-chart-2.png?raw=true" />
+</div>
 
 ## API Reference
 
