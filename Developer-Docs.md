@@ -112,6 +112,87 @@ In a future version of the application, the component editor might be separated 
 
 # Backend
 
+The backend is in the `/server` directory. It has a small Flask server in `app.py` with only one endpoint. 
+
 ## API Docs
+
+### [POST] '/api/analysis'
+This endpoint parses the provided system JSON into an OpenTorsion assembly and returns analysis plots as HTML string. Currently, cambell diagram and eigenmode plots are calculated.
+
+Method: POST
+Content-Type: application/json
+Body: JSON of the system to be analyzed
+
+Example Request Body:
+```json
+{
+	"name": "Example System",
+	"date": "2024-10-03T12:00:00.000Z",
+	"components": [
+	{
+		"name": "Windmill Turbine 1",
+		"elements": [
+		{
+			"name": "Disk 1",
+			"type": "Disk",
+			"inertia": 9200000,
+			"damping": 0
+		}
+		]
+	},
+	{
+		"name": "Shaft 1",
+		"elements": [
+		{
+			"name": "Shaft 1",
+			"type": "ShaftDiscrete",
+			"damping": 0,
+			"stiffness": 368000000
+		}
+		]
+	},
+	{
+		"name": "Windmill Turbine 2",
+		"elements": [
+		{
+			"name": "Disk 1",
+			"type": "Disk",
+			"inertia": 9200000,
+			"damping": 0
+		}
+		]
+	}
+	],
+	"structure": [
+	[
+		"Windmill Turbine 1.Disk 1",
+		"Shaft 1.Shaft 1"
+	],
+	[
+		"Shaft 1.Shaft 1",
+		"Windmill Turbine 2.Disk 1"
+	]
+	]
+}
+```
+
+**Response**
+
+Content-Type: application/json
+Status Code: 200 OK on success, 400 Bad Request on failure.
+
+Example Successful Response:
+```json
+[
+    {
+        "name": "Campbell Diagram",
+        "html": "<html representation of the Campbell Diagram>"
+    },
+    {
+        "name": "Eigenmodes",
+        "html": "<html representation of the Eigenmodes>"
+    }
+]
+```
 
 # Deployment
