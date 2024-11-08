@@ -104,7 +104,7 @@ Elements can currently be four different types: Disk, GearElement, ShaftDiscrete
 - `inertia` (required): Moment of inertia of the disk [kgm^2]. Type: `number`.
 
 **Specific parameters to GearElement:**
-- `inertia` (required): Moment of inertia of the disk [kgm^2]. Type: `number`.
+- `inertia` (required): Moment of inertia of the GearElement [kgm^2]. Type: `number`.
 - `diameter` (required): Diameter of the gear [mm]. Type: `number`.
 - `teeth` (optional): The number of cogs the gear has. If given, it overrides diameter value. In a gearbox (gear and its parent gear), use of diameter or teeth should be consistent. Type: `number`.
 - `parent` (optional): The name of the parent gear if it has one. One or multiple gears connected to one parent form a gearbox. Type: `string`.
