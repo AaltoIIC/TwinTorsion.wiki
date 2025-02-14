@@ -2,7 +2,7 @@
 The application aims to make it easier to build assemblies for OpenTorsion that can be analyzed or exported and used separately with the OpenTorsion Python library.
 
 <div align="center">
- <img alt="Screenshot" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/screenshots.jpg?raw=true" />
+ <img alt="Screenshot" src="https://github.com/AaltoIIC/Co-Des-Interface/blob/main/docs/images/screenshots.png?raw=true" />
 </div>
 
 Key features:
